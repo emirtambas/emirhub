@@ -11,7 +11,6 @@
       --bg-main: #050b18;
       --bg-sidebar: rgba(9, 18, 36, 0.94);
       --bg-card: linear-gradient(155deg, rgba(16, 33, 66, 0.85), rgba(9, 19, 40, 0.92));
-      --bg-card-hover: linear-gradient(155deg, rgba(22, 44, 86, 0.92), rgba(12, 25, 52, 0.95));
       --bg-inner: rgba(7, 15, 31, 0.78);
       --text-primary: #f8fafc;
       --text-secondary: #94a3b8;
@@ -41,7 +40,6 @@
       --bg-main: #eef2f7;
       --bg-sidebar: #ffffff;
       --bg-card: linear-gradient(160deg, #ffffff 0%, #f8fafc 100%);
-      --bg-card-hover: linear-gradient(160deg, #ffffff 0%, #f1f5f9 100%);
       --bg-inner: #f1f5f9;
       --text-primary: #0f172a;
       --text-secondary: #475569;
@@ -137,20 +135,15 @@
       display: grid; place-items: center; font-size: 0.8rem; font-weight: 700; color: #fff;
     }
 
-    /* Fancy Glowing Cards */
+    /* Cards & Grids */
     .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-glow);
-      border-radius: var(--radius);
-      padding: 20px;
-      box-shadow: var(--shadow-glow);
-      backdrop-filter: blur(12px);
-      position: relative;
-      overflow: hidden;
+      background: var(--bg-card); border: 1px solid var(--border-glow);
+      border-radius: var(--radius); padding: 20px;
+      box-shadow: var(--shadow-glow); backdrop-filter: blur(12px);
+      position: relative; overflow: hidden;
     }
     .card::before {
-      content: "";
-      position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px;
       background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple), var(--accent-pink));
       opacity: 0.75;
     }
@@ -179,7 +172,7 @@
     .cd-sep { font-family: 'JetBrains Mono', monospace; font-size: 2rem; color: var(--accent-purple); margin-top: -18px; }
     .cd-label { font-size: 0.76rem; color: var(--text-secondary); margin-top: 6px; font-weight: 500; }
 
-    /* Colorful Upcoming Classes */
+    /* Colorful Class Rows */
     .class-card {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
       padding: 11px 13px; border-radius: 13px;
@@ -206,14 +199,14 @@
     .class-card.c-amber .class-pill { background: var(--yellow-bg); color: var(--yellow); }
     .class-card.c-emerald .class-pill { background: var(--green-bg); color: var(--green); }
 
-    /* Inline Task Adder */
+    /* Task Adder (Academic Calendar Tab Only) */
     .add-row { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
     .add-input, .add-date {
       background: var(--bg-inner); border: 1px solid var(--border-subtle);
       color: var(--text-primary); border-radius: 11px; padding: 9px 12px;
       font-size: 0.85rem; outline: none;
     }
-    .add-input { flex: 1; min-width: 160px; }
+    .add-input { flex: 1; min-width: 170px; }
     .add-input:focus, .add-date:focus { border-color: var(--accent-cyan); }
     .btn-add {
       background: linear-gradient(135deg, #38bdf8, #a78bfa);
@@ -253,6 +246,12 @@
     .list-row .name { font-size: 0.88rem; font-weight: 600; }
     .list-row .sub { font-size: 0.75rem; color: var(--text-secondary); margin-top: 2px; }
     .list-row .time { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--accent-cyan); font-weight: 600; }
+
+    .day-group-title {
+      font-size: 0.78rem; font-weight: 700; color: var(--accent-cyan);
+      margin: 12px 0 6px; letter-spacing: 0.03em;
+    }
+    .day-group-title:first-child { margin-top: 0; }
 
     .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .stat-box { padding: 13px; border-radius: 13px; background: var(--bg-inner); border: 1px solid var(--border-subtle); }
@@ -314,10 +313,9 @@
       </div>
     </header>
 
-    <!-- 1. HIZLI ÖZET -->
+    <!-- 1. HIZLI ÖZET (Sadece liste görünümü + renkli yaklaşan dersler) -->
     <section id="tab-summary" class="section-view active">
       <div class="grid-top">
-        <!-- Canlı Final Geri Sayım -->
         <div class="card">
           <div class="card-header">
             <div class="card-title">Güz Dönemi Final Geri Sayımı (5 Ocak 2027)</div>
@@ -334,32 +332,25 @@
           </div>
         </div>
 
-        <!-- Renkli Yaklaşan Dersler Kutusu -->
         <div class="card">
           <div class="card-header">
             <div class="card-title">Yaklaşan Dersler</div>
-            <span id="upcomingClassDay" style="font-size:0.76rem; font-weight:600; color:var(--accent-purple);">—</span>
+            <span id="upcomingClassDay" style="font-size:0.76rem; font-weight:700; color:var(--accent-purple);">—</span>
           </div>
           <div id="upcomingClassesContainer"></div>
         </div>
       </div>
 
       <div class="grid-mid">
-        <!-- Yapılacaklar Listesi -->
+        <!-- Özet Ekranında Sadece Liste Görünümü -->
         <div class="card">
           <div class="card-header">
             <div class="card-title">Yapılacaklar Listesi</div>
             <span style="font-size:0.74rem; color:var(--text-secondary);">≤2 gün otomatik 🔴</span>
           </div>
-          <div class="add-row">
-            <input type="text" id="newTaskTitle" class="add-input" placeholder="Yeni görev ekle..." />
-            <input type="date" id="newTaskDate" class="add-date" />
-            <button id="addTaskBtn" class="btn-add">+ Ekle</button>
-          </div>
-          <div id="taskListContainer"></div>
+          <div id="summaryTaskList"></div>
         </div>
 
-        <!-- Sağ Kolon: Durum Özeti + Yaklaşanlar -->
         <div style="display:flex; flex-direction:column; gap:18px;">
           <div class="card">
             <div class="card-header"><div class="card-title">Durum Özeti</div></div>
@@ -383,16 +374,12 @@
       </div>
     </section>
 
-    <!-- 2. DERSLER & NOTLAR -->
+    <!-- 2. DERSLER & NOTLAR (Haftalık ders programı tek kaynaktan senkron) -->
     <section id="tab-courses" class="section-view">
       <div class="grid-mid">
         <div class="card">
           <div class="card-header"><div class="card-title">Haftalık Ders Programı</div></div>
-          <div class="list-row"><div><div class="name">Pazartesi</div><div class="sub">Boş Gün / Çalışma &amp; Rutinler</div></div><div class="time">—</div></div>
-          <div class="list-row"><div><div class="name">Salı</div><div class="sub">Pazarlama İlkeleri</div></div><div class="time">Ders</div></div>
-          <div class="list-row"><div><div class="name">Çarşamba</div><div class="sub">İşletme Finansmanı • Ulaştırma ve Lojistik Terminolojisi</div></div><div class="time">Ders</div></div>
-          <div class="list-row"><div><div class="name">Perşembe</div><div class="sub">Uluslararası İktisat I • İstatistik I</div></div><div class="time">10:30</div></div>
-          <div class="list-row"><div><div class="name">Cuma</div><div class="sub">İktisadi Sistemler, Kurumlar ve Piyasalar • Borçlar Hukuku</div></div><div class="time">09:30</div></div>
+          <div id="fullScheduleContainer"></div>
         </div>
         <div class="card">
           <div class="card-header"><div class="card-title">Çalışma Stratejim</div></div>
@@ -403,20 +390,36 @@
       </div>
     </section>
 
-    <!-- 3. AKADEMİK TAKİP -->
+    <!-- 3. AKADEMİK TAKİP (Ekle / Sil'li Yapılacaklar Listesi + Sınav/Haberler) -->
     <section id="tab-academic" class="section-view">
       <div class="grid-mid">
         <div class="card">
-          <div class="card-header"><div class="card-title">Sınav, Quiz &amp; Proje Takibi</div></div>
-          <div class="list-row"><div><div class="name">YDİ201 İngilizce Quiz 8 Unit 8</div><div class="sub">Son teslim: 26 Aralık 13:30</div></div><span class="prio-tag prio-red">Acil</span></div>
-          <div class="list-row"><div><div class="name">LOJ201 MATLAB Sertifika Yükleme</div><div class="sub">Onramp / Statistics Onramp • Son: 29 Aralık</div></div><span class="prio-tag prio-yellow">Yaklaşan</span></div>
-          <div class="list-row"><div><div class="name">Güz Dönemi Finalleri</div><div class="sub">7 Lojistik Yönetimi Dersi</div></div><span class="prio-tag prio-blue">5 Ocak</span></div>
-          <div class="list-row"><div><div class="name">LOJ201 MATLAB Proje Ödevi</div><div class="sub">Son teslim: 19 Ocak 2027, 23:59</div></div><span class="prio-tag prio-blue">Planlı</span></div>
+          <div class="card-header">
+            <div class="card-title">Akademik &amp; Günlük Yapılacaklar Listesi</div>
+            <span style="font-size:0.74rem; color:var(--text-secondary);">Ekle / Sil / Tikle</span>
+          </div>
+          <div class="add-row">
+            <input type="text" id="newTaskTitle" class="add-input" placeholder="Yeni görev ekle..." />
+            <input type="date" id="newTaskDate" class="add-date" />
+            <button id="addTaskBtn" class="btn-add">+ Ekle</button>
+          </div>
+          <div id="academicTaskList"></div>
         </div>
-        <div class="card">
-          <div class="card-header"><div class="card-title">Burslar &amp; Lojistik Haberleri</div><span style="font-size:0.75rem; color:var(--text-secondary);">3 günde bir güncel</span></div>
-          <div class="list-row"><div><div class="name">Burs &amp; Başvuru Kontrolü</div><div class="sub">Dönem içi burs ve eğitim duyurularını buradan takip et.</div></div></div>
-          <div class="list-row"><div><div class="name">Küresel Lojistik Akışı</div><div class="sub">Tedarik zinciri, deniz/hava taşımacılığı ve afet lojistiği gündemi.</div></div></div>
+
+        <div style="display:flex; flex-direction:column; gap:18px;">
+          <div class="card">
+            <div class="card-header"><div class="card-title">Sınav, Quiz &amp; Proje Takibi</div></div>
+            <div class="list-row"><div><div class="name">YDİ201 İngilizce Quiz 8 Unit 8</div><div class="sub">Son teslim: 26 Aralık 13:30</div></div><span class="prio-tag prio-red">Acil</span></div>
+            <div class="list-row"><div><div class="name">LOJ201 MATLAB Sertifika Yükleme</div><div class="sub">Onramp / Statistics Onramp • Son: 29 Aralık</div></div><span class="prio-tag prio-yellow">Yaklaşan</span></div>
+            <div class="list-row"><div><div class="name">Güz Dönemi Finalleri</div><div class="sub">7 Lojistik Yönetimi Dersi</div></div><span class="prio-tag prio-blue">5 Ocak</span></div>
+            <div class="list-row"><div><div class="name">LOJ201 MATLAB Proje Ödevi</div><div class="sub">Son teslim: 19 Ocak 2027, 23:59</div></div><span class="prio-tag prio-blue">Planlı</span></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header"><div class="card-title">Burslar &amp; Lojistik Haberleri</div><span style="font-size:0.75rem; color:var(--text-secondary);">3 günde bir güncel</span></div>
+            <div class="list-row"><div><div class="name">Burs &amp; Başvuru Kontrolü</div><div class="sub">Dönem içi burs ve eğitim duyurularını buradan takip et.</div></div></div>
+            <div class="list-row"><div><div class="name">Küresel Lojistik Akışı</div><div class="sub">Tedarik zinciri, deniz/hava taşımacılığı ve afet lojistiği gündemi.</div></div></div>
+          </div>
         </div>
       </div>
     </section>
@@ -440,44 +443,64 @@
   </nav>
 
   <script>
-    // 1. Renkli Yaklaşan Dersler (Sıradaki ders gününü otomatik bulur)
-    const WEEKLY_CLASSES = {
-      1: { day: "Pazartesi", items: [{ name: "Boş Gün • Derin Çalışma", sub: "MATLAB & Günlük Rutinler", time: "Serbest", color: "c-emerald" }] },
-      2: { day: "Salı", items: [{ name: "Pazarlama İlkeleri", sub: "Kaynak birleştirme notları", time: "Salı", color: "c-cyan" }] },
-      3: { day: "Çarşamba", items: [
-        { name: "İşletme Finansmanı", sub: "Kaynak birleştirme notları", time: "Çarşamba", color: "c-purple" },
-        { name: "Ulaştırma ve Lojistik Terminolojisi", sub: "Kendi notlarını düzenleme", time: "Çarşamba", color: "c-cyan" }
-      ]},
-      4: { day: "Perşembe", items: [
-        { name: "Uluslararası İktisat I", sub: "Hoca notları", time: "10:30", color: "c-amber" },
-        { name: "İstatistik I (LOJ201)", sub: "Kaynak birleştirme + MATLAB", time: "Perşembe", color: "c-purple" }
-      ]},
-      5: { day: "Cuma", items: [
-        { name: "İktisadi Sistemler, Kurumlar ve Piyasalar", sub: "Kaynak birleştirme notları", time: "09:30", color: "c-pink" },
-        { name: "Borçlar Hukuku", sub: "Hoca notları", time: "Cuma", color: "c-cyan" }
-      ]}
-    };
-
-    function renderUpcomingClasses() {
-      const now = new Date();
-      let d = now.getDay();
-      for (let i = 0; i < 7; i++) {
-        const candidate = (d + i) % 7;
-        if (WEEKLY_CLASSES[candidate]) {
-          const info = WEEKLY_CLASSES[candidate];
-          document.getElementById("upcomingClassDay").textContent = info.day;
-          document.getElementById("upcomingClassesContainer").innerHTML = info.items.map(it => `
-            <div class="class-card ${it.color}">
-              <div><div class="class-name">${it.name}</div><div class="class-sub">${it.sub}</div></div>
-              <span class="class-pill">${it.time}</span>
-            </div>
-          `).join("");
-          return;
-        }
+    // 1. TEK KAYNAK DERS PROGRAMI (Özet + Dersler & Notlar buradan beslenir)
+    const WEEKLY_SCHEDULE = [
+      {
+        dayIndex: 1, day: "Pazartesi",
+        items: [{ name: "Boş Gün • Derin Çalışma", sub: "MATLAB & Günlük Rutinler", time: "Serbest", color: "c-emerald" }]
+      },
+      {
+        dayIndex: 2, day: "Salı",
+        items: [{ name: "Pazarlama İlkeleri", sub: "Kaynak birleştirme notları", time: "Salı", color: "c-cyan" }]
+      },
+      {
+        dayIndex: 3, day: "Çarşamba",
+        items: [
+          { name: "İşletme Finansmanı", sub: "Kaynak birleştirme notları", time: "Çarşamba", color: "c-purple" },
+          { name: "Ulaştırma ve Lojistik Terminolojisi", sub: "Kendi notlarını düzenleme", time: "Çarşamba", color: "c-cyan" }
+        ]
+      },
+      {
+        dayIndex: 4, day: "Perşembe",
+        items: [
+          { name: "Uluslararası İktisat I", sub: "Hoca notları", time: "10:30", color: "c-amber" },
+          { name: "İstatistik I (LOJ201)", sub: "Kaynak birleştirme + MATLAB", time: "Perşembe", color: "c-purple" }
+        ]
+      },
+      {
+        dayIndex: 5, day: "Cuma",
+        items: [
+          { name: "İktisadi Sistemler, Kurumlar ve Piyasalar", sub: "Kaynak birleştirme notları", time: "09:30", color: "c-pink" },
+          { name: "Borçlar Hukuku", sub: "Hoca notları", time: "Cuma", color: "c-cyan" }
+        ]
       }
+    ];
+
+    function renderSchedules() {
+      // Özet: sıradaki ders gününü renkli kartlarla göster
+      const nowDay = new Date().getDay();
+      let chosen = WEEKLY_SCHEDULE.find(d => d.dayIndex >= nowDay && d.dayIndex <= 5) || WEEKLY_SCHEDULE[0];
+      document.getElementById("upcomingClassDay").textContent = chosen.day;
+      document.getElementById("upcomingClassesContainer").innerHTML = chosen.items.map(it => `
+        <div class="class-card ${it.color}">
+          <div><div class="class-name">${it.name}</div><div class="class-sub">${it.sub}</div></div>
+          <span class="class-pill">${it.time}</span>
+        </div>
+      `).join("");
+
+      // Dersler & Notlar: tüm haftayı aynı renkli kartlarla göster
+      document.getElementById("fullScheduleContainer").innerHTML = WEEKLY_SCHEDULE.map(d => `
+        <div class="day-group-title">${d.day}</div>
+        ${d.items.map(it => `
+          <div class="class-card ${it.color}">
+            <div><div class="class-name">${it.name}</div><div class="class-sub">${it.sub}</div></div>
+            <span class="class-pill">${it.time}</span>
+          </div>
+        `).join("")}
+      `).join("");
     }
 
-    // 2. Yapılacaklar Listesi
+    // 2. YAPILACAKLAR LİSTESİ (Özet: sadece liste | Akademik Takip: ekle/sil'li)
     const DEFAULT_TASKS = [
       { id: "ydi-quiz8", title: "YDİ201 İngilizce Quiz 8 Unit 8", due: "2026-12-26T13:30:00", note: "E-kampüs", done: false },
       { id: "blabla-kk", title: "Kırıkkale Merkez BlaBlaCar yolculuğu", due: "2026-12-26T12:00:00", note: "Nakit 320 TL", done: false },
@@ -489,11 +512,11 @@
     ];
 
     function loadTasks() {
-      const raw = localStorage.getItem("emirhub_tasks_v3");
+      const raw = localStorage.getItem("emirhub_tasks_v4");
       return raw ? JSON.parse(raw) : DEFAULT_TASKS;
     }
     function saveTasks(list) {
-      localStorage.setItem("emirhub_tasks_v3", JSON.stringify(list));
+      localStorage.setItem("emirhub_tasks_v4", JSON.stringify(list));
     }
 
     let tasks = loadTasks();
@@ -507,37 +530,44 @@
       return { cls: "prio-yellow", label: "Tarihli", urgent: false, expired: false };
     }
 
+    function taskRowHTML(t, idx, allowDelete) {
+      const prio = getPriority(t);
+      const dueStr = t.due
+        ? new Date(t.due).toLocaleDateString("tr-TR", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" })
+        : "Her gün";
+      return `
+        <div class="task-item ${t.done ? "done" : ""}">
+          <input type="checkbox" class="task-check" data-idx="${idx}" ${t.done ? "checked" : ""} />
+          <div class="task-body">
+            <div class="task-text">${t.title}</div>
+            <div class="task-meta">${t.note} • ${dueStr}</div>
+          </div>
+          <span class="prio-tag ${prio.cls}">${prio.label}</span>
+          ${allowDelete ? `<button class="btn-del" data-del="${idx}" title="Sil">✕</button>` : ""}
+        </div>
+      `;
+    }
+
     function renderTasks() {
       tasks = tasks.filter(t => !getPriority(t).expired);
       saveTasks(tasks);
 
-      const container = document.getElementById("taskListContainer");
       let doneCount = 0;
       let urgentCount = 0;
       const upcoming = [];
 
-      container.innerHTML = tasks.map((t, idx) => {
+      tasks.forEach(t => {
         const prio = getPriority(t);
         if (t.done) doneCount++;
         if (prio.urgent && !t.done) urgentCount++;
         if (t.due && !t.done) upcoming.push({ ...t, prio });
+      });
 
-        const dueStr = t.due
-          ? new Date(t.due).toLocaleDateString("tr-TR", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" })
-          : "Her gün";
+      document.getElementById("summaryTaskList").innerHTML =
+        tasks.map((t, idx) => taskRowHTML(t, idx, false)).join("");
 
-        return `
-          <div class="task-item ${t.done ? "done" : ""}">
-            <input type="checkbox" class="task-check" data-idx="${idx}" ${t.done ? "checked" : ""} />
-            <div class="task-body">
-              <div class="task-text">${t.title}</div>
-              <div class="task-meta">${t.note} • ${dueStr}</div>
-            </div>
-            <span class="prio-tag ${prio.cls}">${prio.label}</span>
-            <button class="btn-del" data-del="${idx}" title="Sil">✕</button>
-          </div>
-        `;
-      }).join("");
+      document.getElementById("academicTaskList").innerHTML =
+        tasks.map((t, idx) => taskRowHTML(t, idx, true)).join("");
 
       document.getElementById("statDone").textContent = `${doneCount}/${tasks.length}`;
       document.getElementById("statUrgent").textContent = urgentCount;
@@ -558,14 +588,14 @@
         `;
       }).join("") || `<div class="list-row"><div class="sub">Yaklaşan tarihli görev yok.</div></div>`;
 
-      container.querySelectorAll(".task-check").forEach(cb => {
+      document.querySelectorAll(".task-check").forEach(cb => {
         cb.addEventListener("change", () => {
           tasks[cb.dataset.idx].done = cb.checked;
           saveTasks(tasks);
           renderTasks();
         });
       });
-      container.querySelectorAll(".btn-del").forEach(btn => {
+      document.querySelectorAll(".btn-del").forEach(btn => {
         btn.addEventListener("click", () => {
           tasks.splice(btn.dataset.del, 1);
           saveTasks(tasks);
@@ -630,7 +660,7 @@
       applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
     });
 
-    renderUpcomingClasses();
+    renderSchedules();
     renderTasks();
     updateCountdown();
     setInterval(updateCountdown, 1000);
