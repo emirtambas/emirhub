@@ -8,50 +8,53 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-main: #060d1c;
-      --bg-sidebar: rgba(11, 21, 41, 0.92);
-      --bg-card: rgba(13, 25, 50, 0.72);
-      --bg-card-hover: rgba(18, 35, 68, 0.85);
-      --bg-inner: rgba(6, 13, 28, 0.65);
-      --text-primary: #f1f5f9;
+      --bg-main: #050b18;
+      --bg-sidebar: rgba(9, 18, 36, 0.94);
+      --bg-card: linear-gradient(155deg, rgba(16, 33, 66, 0.85), rgba(9, 19, 40, 0.92));
+      --bg-card-hover: linear-gradient(155deg, rgba(22, 44, 86, 0.92), rgba(12, 25, 52, 0.95));
+      --bg-inner: rgba(7, 15, 31, 0.78);
+      --text-primary: #f8fafc;
       --text-secondary: #94a3b8;
       --text-muted: #64748b;
       --accent-blue: #38bdf8;
       --accent-cyan: #22d3ee;
-      --accent-purple: #818cf8;
-      --border-glow: rgba(56, 189, 248, 0.45);
-      --border-subtle: rgba(56, 189, 248, 0.18);
-      --shadow-glow: 0 0 18px rgba(56, 189, 248, 0.16), inset 0 0 12px rgba(56, 189, 248, 0.06);
-      --flip-bg: #0b162c;
-      --flip-border: rgba(56, 189, 248, 0.45);
+      --accent-purple: #a78bfa;
+      --accent-pink: #f472b6;
+      --border-glow: rgba(56, 189, 248, 0.5);
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --shadow-glow: 0 0 24px rgba(56, 189, 248, 0.16), 0 10px 28px rgba(0, 0, 0, 0.45);
+      --flip-bg: linear-gradient(180deg, #102344 0%, #091428 100%);
+      --flip-border: rgba(34, 211, 238, 0.55);
       --red: #fb7185;
-      --red-bg: rgba(244, 63, 94, 0.15);
+      --red-bg: rgba(244, 63, 94, 0.18);
       --yellow: #fbbf24;
-      --yellow-bg: rgba(245, 158, 11, 0.15);
+      --yellow-bg: rgba(245, 158, 11, 0.18);
       --blue: #38bdf8;
-      --blue-bg: rgba(56, 189, 248, 0.15);
+      --blue-bg: rgba(56, 189, 248, 0.18);
       --green: #34d399;
-      --green-bg: rgba(16, 185, 129, 0.15);
-      --radius: 16px;
+      --green-bg: rgba(16, 185, 129, 0.18);
+      --purple-bg: rgba(167, 139, 250, 0.18);
+      --radius: 18px;
     }
 
     [data-theme="light"] {
-      --bg-main: #f1f5f9;
+      --bg-main: #eef2f7;
       --bg-sidebar: #ffffff;
-      --bg-card: #ffffff;
-      --bg-card-hover: #f8fafc;
+      --bg-card: linear-gradient(160deg, #ffffff 0%, #f8fafc 100%);
+      --bg-card-hover: linear-gradient(160deg, #ffffff 0%, #f1f5f9 100%);
       --bg-inner: #f1f5f9;
       --text-primary: #0f172a;
       --text-secondary: #475569;
       --text-muted: #64748b;
       --accent-blue: #0284c7;
       --accent-cyan: #0891b2;
-      --accent-purple: #4f46e5;
-      --border-glow: rgba(2, 132, 199, 0.35);
+      --accent-purple: #7c3aed;
+      --accent-pink: #db2777;
+      --border-glow: rgba(2, 132, 199, 0.34);
       --border-subtle: #e2e8f0;
-      --shadow-glow: 0 4px 20px rgba(2, 132, 199, 0.08);
-      --flip-bg: #f8fafc;
-      --flip-border: #cbd5e1;
+      --shadow-glow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      --flip-bg: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      --flip-border: #93c5fd;
       --red: #e11d48;
       --red-bg: #ffe4e6;
       --yellow: #b45309;
@@ -60,6 +63,7 @@
       --blue-bg: #e0f2fe;
       --green: #047857;
       --green-bg: #d1fae5;
+      --purple-bg: #ede9fe;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -73,71 +77,85 @@
     }
     [data-theme="dark"] body {
       background-image:
-        radial-gradient(circle at 20% 10%, rgba(56, 189, 248, 0.09), transparent 40%),
-        radial-gradient(circle at 85% 80%, rgba(34, 211, 238, 0.07), transparent 45%);
+        radial-gradient(circle at 15% 12%, rgba(56, 189, 248, 0.14), transparent 38%),
+        radial-gradient(circle at 88% 20%, rgba(167, 139, 250, 0.12), transparent 40%),
+        radial-gradient(circle at 75% 88%, rgba(34, 211, 238, 0.11), transparent 42%);
     }
 
     /* Sidebar */
     .sidebar {
-      width: 230px;
+      width: 235px;
       background: var(--bg-sidebar);
       border-right: 1px solid var(--border-subtle);
       padding: 24px 16px;
       display: flex; flex-direction: column;
       position: fixed; top: 0; left: 0; bottom: 0;
-      z-index: 40; backdrop-filter: blur(12px);
+      z-index: 40; backdrop-filter: blur(14px);
     }
-    .brand { display: flex; align-items: center; gap: 10px; font-size: 1.2rem; font-weight: 700; padding: 0 8px 24px; }
+    .brand { display: flex; align-items: center; gap: 11px; font-size: 1.22rem; font-weight: 700; padding: 0 8px 26px; }
     .brand-icon {
-      width: 34px; height: 34px; border-radius: 10px;
-      background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+      width: 36px; height: 36px; border-radius: 11px;
+      background: linear-gradient(135deg, #38bdf8, #a78bfa, #f472b6);
       display: grid; place-items: center; color: #fff; font-weight: 700;
-      box-shadow: 0 0 14px rgba(56, 189, 248, 0.35);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.4);
     }
-    .nav-list { list-style: none; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .nav-list { list-style: none; display: flex; flex-direction: column; gap: 7px; flex: 1; }
     .nav-btn {
       width: 100%; display: flex; align-items: center; justify-content: space-between;
-      padding: 11px 14px; border: 1px solid transparent; border-radius: 12px;
+      padding: 11px 14px; border: 1px solid transparent; border-radius: 13px;
       background: transparent; color: var(--text-secondary); font-size: 0.92rem; font-weight: 500;
       cursor: pointer; transition: all 0.2s ease;
     }
     .nav-btn .left { display: flex; align-items: center; gap: 10px; }
-    .nav-btn:hover { background: var(--bg-card-hover); color: var(--text-primary); }
+    .nav-btn:hover { background: var(--bg-inner); color: var(--text-primary); }
     .nav-btn.active {
-      background: linear-gradient(90deg, rgba(56, 189, 248, 0.2), rgba(56, 189, 248, 0.04));
-      border-color: var(--border-glow); color: var(--accent-blue); box-shadow: var(--shadow-glow);
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.22), rgba(167, 139, 250, 0.08));
+      border-color: var(--border-glow); color: var(--accent-cyan);
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.18);
     }
-    .badge { font-size: 0.68rem; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: var(--red-bg); color: var(--red); }
-    .badge.info { background: var(--blue-bg); color: var(--blue); }
+    .badge { font-size: 0.68rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--red-bg); color: var(--red); }
+    .badge.info { background: var(--purple-bg); color: var(--accent-purple); }
 
     /* Main */
-    .main { flex: 1; margin-left: 230px; padding: 24px 28px 44px; max-width: 1320px; }
+    .main { flex: 1; margin-left: 235px; padding: 24px 28px 46px; max-width: 1340px; }
     .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; gap: 12px; }
-    .page-title { font-size: 1.55rem; font-weight: 700; }
+    .page-title { font-size: 1.58rem; font-weight: 700; letter-spacing: -0.02em; }
     .topbar-right { display: flex; align-items: center; gap: 12px; }
     .theme-toggle {
-      padding: 8px 14px; border-radius: 12px; border: 1px solid var(--border-glow);
+      padding: 9px 15px; border-radius: 12px; border: 1px solid var(--border-glow);
       background: var(--bg-card); color: var(--text-primary); font-size: 0.85rem; font-weight: 600;
-      cursor: pointer; box-shadow: var(--shadow-glow);
+      cursor: pointer; box-shadow: var(--shadow-glow); transition: transform 0.15s ease;
     }
+    .theme-toggle:hover { transform: translateY(-1px); }
     .profile-pill {
-      display: flex; align-items: center; gap: 10px; padding: 6px 12px;
-      border-radius: 12px; border: 1px solid var(--border-subtle); background: var(--bg-card);
+      display: flex; align-items: center; gap: 10px; padding: 6px 13px;
+      border-radius: 13px; border: 1px solid var(--border-subtle); background: var(--bg-card);
     }
     .avatar {
-      width: 30px; height: 30px; border-radius: 50%;
-      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      width: 31px; height: 31px; border-radius: 50%;
+      background: linear-gradient(135deg, #38bdf8, #a78bfa);
       display: grid; place-items: center; font-size: 0.8rem; font-weight: 700; color: #fff;
     }
 
-    /* Cards & Grid */
+    /* Fancy Glowing Cards */
     .card {
-      background: var(--bg-card); border: 1px solid var(--border-glow);
-      border-radius: var(--radius); padding: 20px;
-      box-shadow: var(--shadow-glow); backdrop-filter: blur(10px);
+      background: var(--bg-card);
+      border: 1px solid var(--border-glow);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-glow);
+      backdrop-filter: blur(12px);
+      position: relative;
+      overflow: hidden;
     }
-    .card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; gap: 8px; }
-    .card-title { font-size: 1rem; font-weight: 600; }
+    .card::before {
+      content: "";
+      position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple), var(--accent-pink));
+      opacity: 0.75;
+    }
+    .card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 15px; gap: 8px; }
+    .card-title { font-size: 1.02rem; font-weight: 600; }
     .live-pill {
       display: inline-flex; align-items: center; gap: 6px; font-size: 0.72rem; font-weight: 600;
       padding: 4px 10px; border-radius: 999px; background: var(--green-bg); color: var(--green);
@@ -146,47 +164,75 @@
     .live-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); animation: pulse 1.6s infinite; }
     @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
 
-    .grid-top { display: grid; grid-template-columns: 1.55fr 1fr; gap: 18px; margin-bottom: 18px; }
-    .grid-mid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 18px; margin-bottom: 18px; }
+    .grid-top { display: grid; grid-template-columns: 1.45fr 1.15fr; gap: 18px; margin-bottom: 18px; }
+    .grid-mid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 18px; margin-bottom: 18px; }
 
     /* Countdown */
-    .countdown-wrap { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 12px 0 6px; }
+    .countdown-wrap { display: flex; align-items: center; justify-content: center; gap: 11px; padding: 14px 0 6px; }
     .cd-unit { text-align: center; }
     .cd-box {
-      font-family: 'JetBrains Mono', monospace; font-size: 2.3rem; font-weight: 700;
+      font-family: 'JetBrains Mono', monospace; font-size: 2.35rem; font-weight: 700;
       color: var(--accent-cyan); background: var(--flip-bg); border: 1px solid var(--flip-border);
-      border-radius: 12px; padding: 12px 16px; min-width: 76px;
-      box-shadow: inset 0 -1px 0 rgba(56, 189, 248, 0.25), 0 0 12px rgba(56, 189, 248, 0.14);
+      border-radius: 14px; padding: 12px 15px; min-width: 76px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.14), 0 6px 18px rgba(34, 211, 238, 0.16);
     }
-    .cd-sep { font-family: 'JetBrains Mono', monospace; font-size: 2rem; color: var(--text-muted); margin-top: -18px; }
+    .cd-sep { font-family: 'JetBrains Mono', monospace; font-size: 2rem; color: var(--accent-purple); margin-top: -18px; }
     .cd-label { font-size: 0.76rem; color: var(--text-secondary); margin-top: 6px; font-weight: 500; }
+
+    /* Colorful Upcoming Classes */
+    .class-card {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 11px 13px; border-radius: 13px;
+      background: var(--bg-inner); border: 1px solid var(--border-subtle);
+      border-left: 4px solid var(--accent-blue);
+      margin-bottom: 10px; transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .class-card:last-child { margin-bottom: 0; }
+    .class-card:hover { transform: translateX(2px); border-color: var(--border-glow); }
+    .class-card.c-cyan { border-left-color: #22d3ee; }
+    .class-card.c-purple { border-left-color: #a78bfa; }
+    .class-card.c-amber { border-left-color: #fbbf24; }
+    .class-card.c-pink { border-left-color: #f472b6; }
+    .class-card.c-emerald { border-left-color: #34d399; }
+
+    .class-name { font-size: 0.89rem; font-weight: 600; }
+    .class-sub { font-size: 0.74rem; color: var(--text-secondary); margin-top: 2px; }
+    .class-pill {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; font-weight: 700;
+      padding: 4px 9px; border-radius: 999px; white-space: nowrap;
+      background: var(--blue-bg); color: var(--accent-cyan);
+    }
+    .class-card.c-purple .class-pill { background: var(--purple-bg); color: var(--accent-purple); }
+    .class-card.c-amber .class-pill { background: var(--yellow-bg); color: var(--yellow); }
+    .class-card.c-emerald .class-pill { background: var(--green-bg); color: var(--green); }
 
     /* Inline Task Adder */
     .add-row { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
     .add-input, .add-date {
       background: var(--bg-inner); border: 1px solid var(--border-subtle);
-      color: var(--text-primary); border-radius: 10px; padding: 9px 12px;
+      color: var(--text-primary); border-radius: 11px; padding: 9px 12px;
       font-size: 0.85rem; outline: none;
     }
     .add-input { flex: 1; min-width: 160px; }
-    .add-input:focus, .add-date:focus { border-color: var(--border-glow); }
+    .add-input:focus, .add-date:focus { border-color: var(--accent-cyan); }
     .btn-add {
-      background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
-      color: #fff; border: none; border-radius: 10px; padding: 9px 14px;
+      background: linear-gradient(135deg, #38bdf8, #a78bfa);
+      color: #fff; border: none; border-radius: 11px; padding: 9px 15px;
       font-size: 0.84rem; font-weight: 600; cursor: pointer;
+      box-shadow: 0 4px 14px rgba(56, 189, 248, 0.28);
     }
 
     /* Task Items */
     .task-item {
       display: flex; align-items: flex-start; gap: 10px;
-      padding: 11px 12px; border-radius: 12px;
+      padding: 11px 12px; border-radius: 13px;
       background: var(--bg-inner); border: 1px solid var(--border-subtle);
       margin-bottom: 9px; transition: all 0.18s ease;
     }
     .task-item:last-child { margin-bottom: 0; }
     .task-item:hover { border-color: var(--border-glow); }
-    .task-item.done { opacity: 0.5; text-decoration: line-through; }
-    .task-check { width: 19px; height: 19px; margin-top: 2px; accent-color: var(--accent-blue); cursor: pointer; }
+    .task-item.done { opacity: 0.48; text-decoration: line-through; }
+    .task-check { width: 19px; height: 19px; margin-top: 2px; accent-color: var(--accent-cyan); cursor: pointer; }
     .task-body { flex: 1; }
     .task-text { font-size: 0.9rem; font-weight: 500; line-height: 1.35; }
     .task-meta { font-size: 0.74rem; color: var(--text-secondary); margin-top: 3px; }
@@ -194,16 +240,12 @@
     .prio-red { background: var(--red-bg); color: var(--red); border: 1px solid rgba(251, 113, 133, 0.35); }
     .prio-yellow { background: var(--yellow-bg); color: var(--yellow); border: 1px solid rgba(251, 191, 36, 0.35); }
     .prio-blue { background: var(--blue-bg); color: var(--blue); border: 1px solid rgba(56, 189, 248, 0.35); }
-    .btn-del {
-      background: none; border: none; color: var(--text-muted); font-size: 0.95rem;
-      cursor: pointer; padding: 2px 4px;
-    }
+    .btn-del { background: none; border: none; color: var(--text-muted); font-size: 0.95rem; cursor: pointer; padding: 2px 4px; }
     .btn-del:hover { color: var(--red); }
 
-    /* Rows & Stats */
     .list-row {
       display: flex; align-items: center; justify-content: space-between;
-      padding: 11px 12px; border-radius: 12px;
+      padding: 11px 13px; border-radius: 12px;
       background: var(--bg-inner); border: 1px solid var(--border-subtle);
       margin-bottom: 9px;
     }
@@ -213,11 +255,10 @@
     .list-row .time { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--accent-cyan); font-weight: 600; }
 
     .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .stat-box { padding: 12px; border-radius: 12px; background: var(--bg-inner); border: 1px solid var(--border-subtle); }
-    .stat-val { font-size: 1.4rem; font-weight: 700; color: var(--accent-cyan); font-family: 'JetBrains Mono', monospace; }
+    .stat-box { padding: 13px; border-radius: 13px; background: var(--bg-inner); border: 1px solid var(--border-subtle); }
+    .stat-val { font-size: 1.45rem; font-weight: 700; color: var(--accent-cyan); font-family: 'JetBrains Mono', monospace; }
     .stat-lbl { font-size: 0.75rem; color: var(--text-secondary); margin-top: 3px; }
 
-    .tomorrow-day { font-size: 0.78rem; color: var(--accent-cyan); font-weight: 600; }
     .section-view { display: none; }
     .section-view.active { display: block; animation: fadeIn 0.2s ease; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
@@ -241,7 +282,7 @@
         font-size: 0.72rem; font-weight: 600; display: flex; flex-direction: column;
         align-items: center; gap: 3px; cursor: pointer;
       }
-      .mob-btn.active { color: var(--accent-blue); }
+      .mob-btn.active { color: var(--accent-cyan); }
       .mob-btn span.ico { font-size: 1.15rem; }
     }
   </style>
@@ -276,7 +317,7 @@
     <!-- 1. HIZLI ÖZET -->
     <section id="tab-summary" class="section-view active">
       <div class="grid-top">
-        <!-- Final Geri Sayım -->
+        <!-- Canlı Final Geri Sayım -->
         <div class="card">
           <div class="card-header">
             <div class="card-title">Güz Dönemi Final Geri Sayımı (5 Ocak 2027)</div>
@@ -293,22 +334,22 @@
           </div>
         </div>
 
-        <!-- Yarının Dersleri (Otomatik Gün Algılama) -->
+        <!-- Renkli Yaklaşan Dersler Kutusu -->
         <div class="card">
           <div class="card-header">
-            <div class="card-title">Yarının Dersleri</div>
-            <span class="tomorrow-day" id="tomorrowLabel">—</span>
+            <div class="card-title">Yaklaşan Dersler</div>
+            <span id="upcomingClassDay" style="font-size:0.76rem; font-weight:600; color:var(--accent-purple);">—</span>
           </div>
-          <div id="tomorrowCoursesContainer"></div>
+          <div id="upcomingClassesContainer"></div>
         </div>
       </div>
 
       <div class="grid-mid">
-        <!-- Yapılacaklar Listesi (Otomatik Öncelik + Ekle/Sil) -->
+        <!-- Yapılacaklar Listesi -->
         <div class="card">
           <div class="card-header">
             <div class="card-title">Yapılacaklar Listesi</div>
-            <span style="font-size:0.74rem; color:var(--text-secondary);">≤2 gün otomatik 🔴 • Geçmişler gizlenir</span>
+            <span style="font-size:0.74rem; color:var(--text-secondary);">≤2 gün otomatik 🔴</span>
           </div>
           <div class="add-row">
             <input type="text" id="newTaskTitle" class="add-input" placeholder="Yeni görev ekle..." />
@@ -399,40 +440,44 @@
   </nav>
 
   <script>
-    // 1. Ders Programı (0: Pazar, 1: Pazartesi ... 6: Cumartesi)
-    const SCHEDULE = {
-      0: { label: "Pazar", items: [{ name: "Hafta Sonu", sub: "Dinlenme & Genel Tekrar", time: "—" }] },
-      1: { label: "Pazartesi", items: [{ name: "Boş Gün", sub: "Çalışma, Rutinler & Proje", time: "—" }] },
-      2: { label: "Salı", items: [{ name: "Pazarlama İlkeleri", sub: "Kaynak birleştirme dersi", time: "Ders" }] },
-      3: { label: "Çarşamba", items: [
-        { name: "İşletme Finansmanı", sub: "Kaynak birleştirme dersi", time: "Ders" },
-        { name: "Ulaştırma ve Lojistik Terminolojisi", sub: "Kendi notlarını düzenleme", time: "Ders" }
+    // 1. Renkli Yaklaşan Dersler (Sıradaki ders gününü otomatik bulur)
+    const WEEKLY_CLASSES = {
+      1: { day: "Pazartesi", items: [{ name: "Boş Gün • Derin Çalışma", sub: "MATLAB & Günlük Rutinler", time: "Serbest", color: "c-emerald" }] },
+      2: { day: "Salı", items: [{ name: "Pazarlama İlkeleri", sub: "Kaynak birleştirme notları", time: "Salı", color: "c-cyan" }] },
+      3: { day: "Çarşamba", items: [
+        { name: "İşletme Finansmanı", sub: "Kaynak birleştirme notları", time: "Çarşamba", color: "c-purple" },
+        { name: "Ulaştırma ve Lojistik Terminolojisi", sub: "Kendi notlarını düzenleme", time: "Çarşamba", color: "c-cyan" }
       ]},
-      4: { label: "Perşembe", items: [
-        { name: "Uluslararası İktisat I", sub: "Hoca notları", time: "10:30" },
-        { name: "İstatistik I (LOJ201)", sub: "Kaynak birleştirme + MATLAB", time: "Ders" }
+      4: { day: "Perşembe", items: [
+        { name: "Uluslararası İktisat I", sub: "Hoca notları", time: "10:30", color: "c-amber" },
+        { name: "İstatistik I (LOJ201)", sub: "Kaynak birleştirme + MATLAB", time: "Perşembe", color: "c-purple" }
       ]},
-      5: { label: "Cuma", items: [
-        { name: "İktisadi Sistemler, Kurumlar ve Piyasalar", sub: "Kaynak birleştirme dersi", time: "09:30" },
-        { name: "Borçlar Hukuku", sub: "Hoca notları", time: "Ders" }
-      ]},
-      6: { label: "Cumartesi", items: [{ name: "Hafta Sonu", sub: "Ders yok", time: "—" }] }
+      5: { day: "Cuma", items: [
+        { name: "İktisadi Sistemler, Kurumlar ve Piyasalar", sub: "Kaynak birleştirme notları", time: "09:30", color: "c-pink" },
+        { name: "Borçlar Hukuku", sub: "Hoca notları", time: "Cuma", color: "c-cyan" }
+      ]}
     };
 
-    function renderTomorrowCourses() {
-      const tomorrow = new Date();
-      tomorrow.setDate(tomorrow.getDate() + 1);
-      const dayData = SCHEDULE[tomorrow.getDay()];
-      document.getElementById("tomorrowLabel").textContent = dayData.label;
-      document.getElementById("tomorrowCoursesContainer").innerHTML = dayData.items.map(item => `
-        <div class="list-row">
-          <div><div class="name">${item.name}</div><div class="sub">${item.sub}</div></div>
-          <div class="time">${item.time}</div>
-        </div>
-      `).join("");
+    function renderUpcomingClasses() {
+      const now = new Date();
+      let d = now.getDay();
+      for (let i = 0; i < 7; i++) {
+        const candidate = (d + i) % 7;
+        if (WEEKLY_CLASSES[candidate]) {
+          const info = WEEKLY_CLASSES[candidate];
+          document.getElementById("upcomingClassDay").textContent = info.day;
+          document.getElementById("upcomingClassesContainer").innerHTML = info.items.map(it => `
+            <div class="class-card ${it.color}">
+              <div><div class="class-name">${it.name}</div><div class="class-sub">${it.sub}</div></div>
+              <span class="class-pill">${it.time}</span>
+            </div>
+          `).join("");
+          return;
+        }
+      }
     }
 
-    // 2. Varsayılan Görevler + LocalStorage Otomatik Yönetim
+    // 2. Yapılacaklar Listesi
     const DEFAULT_TASKS = [
       { id: "ydi-quiz8", title: "YDİ201 İngilizce Quiz 8 Unit 8", due: "2026-12-26T13:30:00", note: "E-kampüs", done: false },
       { id: "blabla-kk", title: "Kırıkkale Merkez BlaBlaCar yolculuğu", due: "2026-12-26T12:00:00", note: "Nakit 320 TL", done: false },
@@ -444,11 +489,11 @@
     ];
 
     function loadTasks() {
-      const raw = localStorage.getItem("emirhub_tasks_v2");
+      const raw = localStorage.getItem("emirhub_tasks_v3");
       return raw ? JSON.parse(raw) : DEFAULT_TASKS;
     }
     function saveTasks(list) {
-      localStorage.setItem("emirhub_tasks_v2", JSON.stringify(list));
+      localStorage.setItem("emirhub_tasks_v3", JSON.stringify(list));
     }
 
     let tasks = loadTasks();
@@ -463,7 +508,6 @@
     }
 
     function renderTasks() {
-      // Süresi geçen tarihli işleri otomatik temizle
       tasks = tasks.filter(t => !getPriority(t).expired);
       saveTasks(tasks);
 
@@ -501,7 +545,6 @@
       badge.textContent = urgentCount;
       badge.style.display = urgentCount > 0 ? "inline-block" : "none";
 
-      // Yaklaşan Kritik Tarihler (En yakın 3 tarihli görev)
       upcoming.sort((a, b) => new Date(a.due) - new Date(b.due));
       document.getElementById("upcomingContainer").innerHTML = upcoming.slice(0, 3).map(u => {
         const d = new Date(u.due);
@@ -549,7 +592,7 @@
       renderTasks();
     });
 
-    // 3. Canlı Final Geri Sayımı (5 Ocak 2027)
+    // 3. Final Geri Sayım
     function updateCountdown() {
       const target = new Date("2027-01-05T09:00:00+03:00").getTime();
       let diff = Math.max(0, target - Date.now());
@@ -587,7 +630,7 @@
       applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
     });
 
-    renderTomorrowCourses();
+    renderUpcomingClasses();
     renderTasks();
     updateCountdown();
     setInterval(updateCountdown, 1000);
